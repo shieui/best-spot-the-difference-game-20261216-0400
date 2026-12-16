@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Glance — a spot-the-difference tour</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>SECOND&nbsp;GLANCE</h1>
+      <p id="level-name">The Night Market</p>
+    </div>
+    <div class="stat big" aria-live="polite">
+      <span id="left-count">7</span>
+      <label>LEFT TO FIND</label>
+    </div>
+    <div class="stat">
+      <span id="found-count">0 / 7</span>
+      <label>FOUND</label>
+    </div>
+    <div class="stat">
+      <span id="score">0</span>
+      <label>SCORE</label>
+    </div>
+    <div class="stat">
+      <span id="combo">×1</span>
+      <label>COMBO</label>
+    </div>
+    <div class="stat timer">
+      <span id="clock">1:30</span>
+      <label>TIME</label>
+    </div>
+    <div class="controls">
+      <button id="hint-btn" type="button">Hint <span id="hints-left">(3)</span></button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <div id="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+  <p id="toast" aria-live="polite">Two pictures, a handful of lies. Click a difference on either picture.</p>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="560" height="420"></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="560" height="420"></canvas>
+      <figcaption>THE COPY — <span id="caption-left">7</span> differences hide here</figcaption>
+    </figure>
+  </section>
+
+  <footer id="help">
+    Click either picture to mark a difference &nbsp;·&nbsp; a wrong click costs 5 seconds
+    &nbsp;·&nbsp; <kbd>H</kbd> hint &nbsp;<kbd>P</kbd> pause &nbsp;<kbd>R</kbd> restart
+    &nbsp;·&nbsp; arrow keys + <kbd>Enter</kbd> aim without a mouse
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Second Glance</h2>
+      <p id="overlay-body"></p>
+      <p id="overlay-stars" aria-hidden="true"></p>
+      <button id="overlay-btn" type="button">Start</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
