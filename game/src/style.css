@@ -1,0 +1,106 @@
+/* Second Glance — page chrome and HUD. The pictures themselves are canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b2a55 0%, #171733 55%, #0e0e24 100%);
+  color: #f4ecd8;
+  min-height: 100vh;
+}
+#app { max-width: 1260px; margin: 0 auto; padding: 10px 14px 14px; position: relative; }
+
+#hud { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+.brand { margin-right: auto; padding: 2px 4px; }
+.brand h1 {
+  margin: 0; font-size: 30px; letter-spacing: 3px; line-height: 1;
+  color: #ffd166; text-shadow: 0 2px 0 #7a4a12, 0 4px 14px rgba(0,0,0,.5);
+}
+.brand p { margin: 4px 0 0; font-size: 15px; color: #cfc7ff; letter-spacing: 1px; }
+
+.stat {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px; padding: 5px 14px 6px; text-align: center; min-width: 84px;
+}
+.stat span { display: block; font-size: 26px; font-weight: 800; line-height: 1.1; }
+.stat label { font-size: 10px; letter-spacing: 2px; color: #b9b2e0; }
+.stat.big { background: #ffd166; border-color: #ffd166; color: #3a2403; min-width: 118px; }
+.stat.big span { font-size: 38px; }
+.stat.big label { color: #6b4a08; font-weight: 700; }
+.stat.timer.danger { background: #b3232a; border-color: #ff6b6b; }
+.stat.timer.danger label { color: #ffd7d7; }
+
+.controls { display: flex; gap: 8px; align-items: center; }
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: #3d3a78; color: #fff7e0; border: 1px solid #6f6ac0;
+  border-radius: 10px; padding: 10px 14px;
+}
+button:hover:not(:disabled) { background: #4c4794; }
+button:disabled { opacity: .45; cursor: default; }
+#hint-btn { background: #0f766e; border-color: #2dd4bf; }
+#hint-btn:hover:not(:disabled) { background: #128a80; }
+
+#timer-track {
+  height: 12px; margin-top: 10px; border-radius: 6px; overflow: hidden;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+}
+#timer-fill {
+  height: 100%; width: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, #2dd4bf, #a3e635);
+}
+#timer-fill.danger { background: linear-gradient(90deg, #ef4444, #f97316); }
+
+#toast {
+  margin: 8px 2px 8px; min-height: 24px; font-size: 18px; font-weight: 700;
+  color: #ffe9a8; text-align: center;
+}
+#toast.bad { color: #ff9d9d; }
+
+#panels { display: flex; gap: 14px; justify-content: center; }
+.panel { margin: 0; flex: 1 1 0; max-width: 606px; }
+.panel canvas {
+  width: 100%; height: auto; display: block; cursor: crosshair;
+  border: 4px solid #0b0b1e; border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.08);
+  background: #222;
+}
+.panel figcaption {
+  text-align: center; padding-top: 6px; font-size: 13px;
+  letter-spacing: 3px; color: #b9b2e0; font-weight: 700;
+}
+.panel.shake { animation: shake .38s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  88% { transform: translateX(3px); }
+}
+
+#help { text-align: center; color: #9d96c9; font-size: 13px; margin-top: 10px; }
+kbd {
+  background: #2c2a52; border: 1px solid #55509a; border-bottom-width: 3px;
+  border-radius: 5px; padding: 0 6px; font-family: inherit;
+}
+
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 8, 26, .62); border-radius: 16px; z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(180deg, #2e2b63, #1d1b45);
+  border: 2px solid #ffd166; border-radius: 18px;
+  padding: 30px 42px; text-align: center; max-width: 560px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+#overlay-card h2 { margin: 0 0 10px; font-size: 40px; color: #ffd166; letter-spacing: 2px; }
+#overlay-body { font-size: 17px; line-height: 1.55; color: #efe9ff; margin: 0 0 8px; }
+#overlay-stars { font-size: 44px; margin: 6px 0 14px; color: #ffd166; letter-spacing: 8px; min-height: 10px; }
+#overlay-btn { font-size: 20px; padding: 13px 34px; background: #b45309; border-color: #ffd166; }
+#overlay-btn:hover { background: #d97706; }
+
+@media (max-width: 900px) {
+  #panels { flex-direction: column; align-items: center; }
+  .panel { width: 100%; }
+}
